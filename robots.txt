@@ -1,0 +1,42 @@
+# robots.txt for Voxlumedia
+# https://voxlumedia.com/
+
+User-agent: *
+Allow: /
+
+# WordPress core
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+# Internal search results
+Disallow: /?s=
+Disallow: /search/
+
+# Login and account areas
+Disallow: /wp-login.php
+Disallow: /wp-register.php
+
+# Trackbacks and comments
+Disallow: */trackback/
+Disallow: */comments/
+
+# Temporary and system files
+Disallow: */cgi-bin/
+Disallow: *.tmp$
+Disallow: *.log$
+Disallow: *.sql$
+
+# Allow assets
+Allow: /wp-content/uploads/
+Allow: /wp-content/themes/
+Allow: /wp-content/plugins/
+
+# Crawl-delay (ignored by Google but respected by some bots)
+Crawl-delay: 1
+
+# Sitemap
+Sitemap: https://voxlumedia.com/sitemap_index.xml
+
+Sitemap: https://voxlumedia.com/catalog-map.xml
+
+Sitemap: https://red-partridge-139740.hostingersite.com/catalog-map.xml

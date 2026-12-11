@@ -1,0 +1,41 @@
+.elementor-6568 .elementor-element.elementor-element-d7559c7{--display:grid;--e-con-grid-template-columns:repeat(2, 1fr);--e-con-grid-template-rows:repeat(1, 1fr);--grid-auto-flow:row;--padding-top:40px;--padding-bottom:40px;--padding-left:0px;--padding-right:0px;}.elementor-6568 .elementor-element.elementor-element-d7559c7:not(.elementor-motion-effects-element-type-background), .elementor-6568 .elementor-element.elementor-element-d7559c7 > .elementor-motion-effects-container > .elementor-motion-effects-layer{background-color:var( --e-global-color-primary );}.elementor-6568 .elementor-element.elementor-element-fa9d749{--display:flex;--justify-content:center;--margin-top:0px;--margin-bottom:0px;--margin-left:0px;--margin-right:0px;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:-48px;}.elementor-widget-heading .elementor-heading-title{font-family:var( --e-global-typography-primary-font-family ), Sans-serif;font-size:var( --e-global-typography-primary-font-size );font-weight:var( --e-global-typography-primary-font-weight );line-height:var( --e-global-typography-primary-line-height );letter-spacing:var( --e-global-typography-primary-letter-spacing );word-spacing:var( --e-global-typography-primary-word-spacing );color:var( --e-global-color-primary );}.elementor-6568 .elementor-element.elementor-element-1a7279d .elementor-heading-title{font-family:"Montserrat", Sans-serif;font-size:113px;font-weight:900;color:var( --e-global-color-8f9c7b9 );}.elementor-widget-text-editor{font-family:var( --e-global-typography-text-font-family ), Sans-serif;font-size:var( --e-global-typography-text-font-size );font-weight:var( --e-global-typography-text-font-weight );line-height:var( --e-global-typography-text-line-height );letter-spacing:var( --e-global-typography-text-letter-spacing );word-spacing:var( --e-global-typography-text-word-spacing );color:var( --e-global-color-text );}.elementor-widget-text-editor.elementor-drop-cap-view-stacked .elementor-drop-cap{background-color:var( --e-global-color-primary );}.elementor-widget-text-editor.elementor-drop-cap-view-framed .elementor-drop-cap, .elementor-widget-text-editor.elementor-drop-cap-view-default .elementor-drop-cap{color:var( --e-global-color-primary );border-color:var( --e-global-color-primary );}.elementor-6568 .elementor-element.elementor-element-4b5b10c{font-family:"Roboto", Sans-serif;font-size:20px;font-weight:400;color:#C9A86A;}.elementor-6568 .elementor-element.elementor-element-4b5b10c p{margin-block-end:0px;}.elementor-6568 .elementor-element.elementor-element-74d945d > .elementor-widget-container{margin:0px 0px 0px 0px;padding:40px 0px 40px 0px;}.elementor-6568 .elementor-element.elementor-element-a8e83f6{--display:flex;}.elementor-6568 .elementor-element.elementor-element-a8e83f6:not(.elementor-motion-effects-element-type-background), .elementor-6568 .elementor-element.elementor-element-a8e83f6 > .elementor-motion-effects-container > .elementor-motion-effects-layer{background-color:var( --e-global-color-primary );}.elementor-widget-image-gallery .gallery-item .gallery-caption{font-family:var( --e-global-typography-accent-font-family ), Sans-serif;font-size:var( --e-global-typography-accent-font-size );font-weight:var( --e-global-typography-accent-font-weight );line-height:var( --e-global-typography-accent-line-height );letter-spacing:var( --e-global-typography-accent-letter-spacing );word-spacing:var( --e-global-typography-accent-word-spacing );}.elementor-6568 .elementor-element.elementor-element-351f378 .gallery-item{padding:0 15px 15px 0;}.elementor-6568 .elementor-element.elementor-element-351f378 .gallery{margin:0 -15px -15px 0;}.elementor-6568 .elementor-element.elementor-element-351f378 .gallery-item img{border-style:none;}.elementor-6568 .elementor-element.elementor-element-351f378 .gallery-item .gallery-caption{text-align:center;}:root{--page-title-display:none;}@media(max-width:1024px){.elementor-6568 .elementor-element.elementor-element-d7559c7{--grid-auto-flow:row;}.elementor-widget-heading .elementor-heading-title{font-size:var( --e-global-typography-primary-font-size );line-height:var( --e-global-typography-primary-line-height );letter-spacing:var( --e-global-typography-primary-letter-spacing );word-spacing:var( --e-global-typography-primary-word-spacing );}.elementor-widget-text-editor{font-size:var( --e-global-typography-text-font-size );line-height:var( --e-global-typography-text-line-height );letter-spacing:var( --e-global-typography-text-letter-spacing );word-spacing:var( --e-global-typography-text-word-spacing );}.elementor-widget-image-gallery .gallery-item .gallery-caption{font-size:var( --e-global-typography-accent-font-size );line-height:var( --e-global-typography-accent-line-height );letter-spacing:var( --e-global-typography-accent-letter-spacing );word-spacing:var( --e-global-typography-accent-word-spacing );}}@media(max-width:767px){.elementor-6568 .elementor-element.elementor-element-d7559c7{--e-con-grid-template-columns:repeat(1, 1fr);--e-con-grid-template-rows:repeat(1, 1fr);--grid-auto-flow:row;}.elementor-widget-heading .elementor-heading-title{font-size:var( --e-global-typography-primary-font-size );line-height:var( --e-global-typography-primary-line-height );letter-spacing:var( --e-global-typography-primary-letter-spacing );word-spacing:var( --e-global-typography-primary-word-spacing );}.elementor-widget-text-editor{font-size:var( --e-global-typography-text-font-size );line-height:var( --e-global-typography-text-line-height );letter-spacing:var( --e-global-typography-text-letter-spacing );word-spacing:var( --e-global-typography-text-word-spacing );}.elementor-widget-image-gallery .gallery-item .gallery-caption{font-size:var( --e-global-typography-accent-font-size );line-height:var( --e-global-typography-accent-line-height );letter-spacing:var( --e-global-typography-accent-letter-spacing );word-spacing:var( --e-global-typography-accent-word-spacing );}}/* Start custom CSS for html, class: .elementor-element-74d945d *//* Mengunci ukuran box sebesar layar HP secara permanen (tanpa campur tangan Elementor) */
+.elementor-6568 .elementor-element.elementor-element-74d945d .futuristic-portrait-video {
+    width: 100%;
+    max-width: 320px; 
+    aspect-ratio: 9/16; /* Rasio mutlak vertikal */
+    margin: 0 auto; 
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 242, 254, 0.8);
+    box-shadow: 0 0 30px rgba(0, 242, 254, 0.4), inset 0 0 20px rgba(0, 242, 254, 0.2);
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Memaksa video menutupi seluruh box tanpa terpotong */
+.elementor-6568 .elementor-element.elementor-element-74d945d .futuristic-portrait-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none; /* Menyembunyikan kontrol agar rapi */
+}
+
+/* Efek menyala & melayang tanpa merubah ukuran video */
+.elementor-6568 .elementor-element.elementor-element-74d945d .futuristic-portrait-video:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 50px rgba(0, 242, 254, 0.8);
+}/* End custom CSS */
+/* Start custom CSS for image-gallery, class: .elementor-element-351f378 *//* Pastikan gambar memiliki transisi yang halus */
+.simple-hover img {
+    transition: transform 0.3s ease-in-out !important;
+}
+
+/* Pastikan gambar yang di-hover naik ke lapisan terdepan agar tidak tertutup */
+.simple-hover .gallery-item:hover {
+    z-index: 10 !important;
+    position: relative !important;
+}
+
+/* Efek scale up sedikit saja (4%) saat di-hover */
+.simple-hover .gallery-item:hover img {
+    transform: scale(1.04) !important;
+}/* End custom CSS */
