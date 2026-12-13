@@ -180,3 +180,18 @@ Not done yet (PRD phase 5): Safari, Firefox and real-device tests, and Lighthous
 ## Rollback
 
 `git revert` the redesign commits, or restore `index.html` from `5d4cd63`. The new files under `assets/home/`, `media/hero/`, `tests/` and `docs/` are not used by any other page.
+
+## Client logos: "Brands we’ve worked with" (revision 5)
+
+- Section placed right after the hero (and its ticker), before Industry Suites, as the first proof point of the new page structure.
+- 15 logos supplied by the owner, stored in `media/clients/` (WebP, about 113 KB in total, lazy-loaded). Each logo was trimmed, recoloured to pure white and given an optical size, so wide and tall marks look equally heavy.
+- Wording: "worked with" / "trusted us" covers current and former clients without saying "ex".
+- Hover caption: client name, plus the line of business only when it is printed on the logo itself and not already in the name. Nothing was guessed.
+- Interaction:
+  - two rows drift in opposite directions; scrolling speeds them up and scrolling up turns them around;
+  - a row eases to a stop under the mouse; the logo lifts, turns fully white with a warm glow and shows its caption;
+  - rows can be dragged (mouse) or swiped (touch) with a little inertia; a tap on touch screens shows the caption;
+  - a Pause / Play button stops the movement (WCAG 2.2.2);
+  - animation runs only while the section is on screen.
+- Reduced motion and no JavaScript: a still 5 × 3 grid (3 columns on phones).
+- Screen readers hear each client name once; the looping copies are `aria-hidden`.

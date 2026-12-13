@@ -17,7 +17,8 @@
       "Scroll to spin Ryan (decorative scroll hint, aria-hidden)",
       "Loading (decorative preloader, aria-hidden)",
       "Skip to content (accessibility)",
-      "Messages agent (owner request, 13 Dec 2026): \"Hi there, have a question? Text us here.\" (same greeting as the live site's chat widget), \"Ryan · Voxlumedia\", \"Messages go straight to our team.\", \"Pick a topic or type a message. Press send and your text or email app opens, ready to go.\", quick topics, form labels, \"Send as text\", \"Send by email\", \"Prefer to talk? Book a free call\""
+      "Messages agent (owner request, 13 Dec 2026): \"Hi there, have a question? Text us here.\" (same greeting as the live site's chat widget), \"Ryan · Voxlumedia\", \"Messages go straight to our team.\", \"Pick a topic or type a message. Press send and your text or email app opens, ready to go.\", quick topics, form labels, \"Send as text\", \"Send by email\", \"Prefer to talk? Book a free call\"",
+      "Client logos (owner request, 13 Dec 2026): section \"Brands we’ve worked with\", note \"From local diners to IT firms: businesses that trusted us to design, build and grow.\", a Pause / Play button for the moving rows, and each client’s name with the line of business printed on its own logo (e.g. \"Yemeni restaurant\", \"Wholesale food importer\")."
     ],
     "removed_strings": [
       "SYSTEM LOAD",
@@ -46,7 +47,8 @@
       "Header menu only: group title \"AI & Automation\" is shown as \"Automation\" and the link \"AI Virtual Assistant\" as \"Virtual Assistant\" (owner asked to avoid the word AI in the header). Both original strings still appear in the Capabilities section, which is unchanged.",
       "\"Your digital success, engineered\" and \"We design, build & grow\" come from Voxlumedia's existing brand taglines.",
       "Buttons now repeat their label in an aria-hidden copy for the hover roll effect; screen readers read the label once.",
-      "Hero headline (owner request, 13 Dec 2026): the full text \"We design, build & grow\" stays in the H1 for screen readers, no-JS and reduced motion; the visible animated version (aria-hidden) shows \"We\" plus one word, Design / Build / Grow, chosen by scroll position."
+      "Hero headline (owner request, 13 Dec 2026): the full text \"We design, build & grow\" stays in the H1 for screen readers, no-JS and reduced motion; the visible animated version (aria-hidden) shows \"We\" plus one word, Design / Build / Grow, chosen by scroll position.",
+      "Client section wording: \"worked with\" and \"trusted us\" are past tense on purpose, so the list can include current and former clients honestly. \"Trusted by\" was not used because it suggests every brand is a current client."
     ]
   },
   "source": "https://voxlumedia.com/ (static snapshot, 2026-12-11; text verified identical to live on 2026-12-13)",

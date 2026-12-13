@@ -621,3 +621,64 @@ html:not(.js) .hero-scroll { display: none; }
 .morph.is-shining .morph-shine > span > span { animation: shine-move 1.3s cubic-bezier(.45, .05, .25, 1) forwards; }
 @keyframes shine-move { from { background-position: 130% 0; } to { background-position: -30% 0; } }
 @keyframes shine-fade { 0% { opacity: 0; } 18% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---------- Clients: "Brands we’ve worked with" ----------
+   Without JS (or with reduced motion) the logos sit in a calm wrapped grid.
+   With JS the two rows drift in opposite directions (.is-live), speed up and turn with the scroll,
+   stop under the pointer and can be dragged or swiped. */
+.clients { padding: clamp(3.5rem, 7vw, 6rem) 0 0; overflow: hidden; }
+.clients-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1.25rem 3rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.clients-title { font-family: var(--display); font-weight: 800; font-stretch: 125%; text-transform: uppercase; font-size: clamp(1.6rem, 3.4vw, 3rem); line-height: .95; letter-spacing: -.01em; }
+.clients-side { display: flex; align-items: center; gap: 1.25rem; max-width: 34rem; }
+.clients-note { color: var(--muted); font-size: .98rem; margin: 0; }
+.clients-toggle { flex: none; display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: 0 1.05rem; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: #fff; font: 600 .72rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: border-color .25s, background-color .25s; }
+.clients-toggle:hover { border-color: #fff; background: rgba(255, 255, 255, .06); }
+.clients-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.clients-toggle[hidden] { display: none; }
+
+.clients-rows { --cell: 228px; --cell-h: 150px; --k: 1; --lift: -16px; }
+.clients.is-live .clients-rows { border-top: 1px solid var(--line); }
+.clients.is-live .clients-row { position: relative; border-bottom: 1px solid var(--line); }
+/* still mode: one calm 5 × 3 grid */
+.clients:not(.is-live) .clients-rows { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: var(--max); margin: 0 auto; padding: 0 var(--pad) clamp(2rem, 4vw, 3rem); }
+.clients:not(.is-live) .clients-row, .clients:not(.is-live) .clients-track, .clients:not(.is-live) .clients-list { display: contents; }
+.clients:not(.is-live) .client { width: auto; }
+.clients-list { display: flex; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; list-style: none; }
+.client { position: relative; flex: none; width: var(--cell); height: var(--cell-h); display: grid; place-items: center; -webkit-user-select: none; user-select: none; }
+.client::before { /* warm spotlight behind the logo */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .45s var(--ease);
+  background: radial-gradient(60% 70% at 50% 46%, rgba(255, 138, 0, .16), rgba(255, 138, 0, 0) 72%);
+}
+.client img { width: auto; height: calc(var(--h) * 1px * var(--k)); max-width: 78%; object-fit: contain; opacity: .55; -webkit-user-drag: none;
+  transition: opacity .45s var(--ease), transform .55s var(--ease), filter .55s var(--ease); }
+.client-tag { position: absolute; left: 0; right: 0; bottom: .7rem; display: grid; justify-items: center; gap: .15rem; text-align: center; line-height: 1.2;
+  opacity: 0; transform: translateY(6px); transition: opacity .35s var(--ease), transform .45s var(--ease); pointer-events: none; }
+.client-name { font-size: .74rem; font-weight: 600; letter-spacing: .04em; color: #fff; }
+.client-sector { font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--flame, #ff8a00); }
+@media (hover: hover) {
+  .client:hover::before, .client.is-active::before { opacity: 1; }
+  .client:hover img { opacity: 1; transform: translateY(var(--lift)) scale(1.05); filter: drop-shadow(0 0 16px rgba(255, 150, 40, .45)); }
+  .client:hover .client-tag { opacity: 1; transform: none; }
+}
+.client.is-active::before { opacity: 1; }
+.client.is-active img { opacity: 1; transform: translateY(var(--lift)) scale(1.05); filter: drop-shadow(0 0 16px rgba(255, 150, 40, .45)); }
+.client.is-active .client-tag { opacity: 1; transform: none; }
+
+/* live (moving) mode */
+.clients.is-live .clients-row { overflow: hidden; cursor: grab; touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.clients.is-live .clients-row.is-dragging { cursor: grabbing; }
+.clients.is-live .clients-track { display: flex; width: max-content; will-change: transform; }
+.clients.is-live .clients-list { flex-wrap: nowrap; justify-content: flex-start; }
+.clients.is-live .client { border-right: 1px solid var(--line); }
+/* while a row is moving, the neighbours of the hovered logo dim a little more so it stands out */
+@media (hover: hover) { .clients.is-live .clients-row:hover .client:not(:hover) img { opacity: .35; } }
+
+@media (max-width: 720px) {
+  .clients-rows { --cell: 164px; --cell-h: 118px; --k: .72; --lift: -14px; }
+  .clients:not(.is-live) .clients-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .client-tag { padding: 0 .35rem; }
+  .client-sector { font-size: .66rem; letter-spacing: .02em; text-transform: none; }
+  .clients-side { flex-direction: column; align-items: flex-start; gap: .9rem; }
+  .client-tag { bottom: .45rem; }
+}

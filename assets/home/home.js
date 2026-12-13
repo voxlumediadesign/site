@@ -337,6 +337,104 @@
     reveals.forEach((el) => io.observe(el));
   }
 
+  /* ---------- Clients: two drifting logo rows ----------
+     Rows drift in opposite directions, speed up with the scroll and turn when the page scrolls up,
+     ease to a stop under the mouse, and can be dragged or swiped (with a little inertia).
+     The Pause button stops the drift for anyone who prefers still content (WCAG 2.2.2).
+     Reduced motion: nothing moves; the static grid from the CSS stays. */
+  const clients = document.querySelector('[data-clients]');
+  if (clients && !reduceMotionQuery.matches) {
+    clients.classList.add('is-live');
+    const rows = [...clients.querySelectorAll('.clients-row')].map((row) => ({
+      row, track: row.querySelector('.clients-track'), list: row.querySelector('.clients-list'),
+      dir: Number(row.dataset.dir) || -1, x: 0, v: 0, w: 1, hover: false, drag: null,
+    }));
+    const toggle = clients.querySelector('[data-clients-toggle]');
+    const BASE = 32;                     // px per second at rest
+    let paused = false; let boost = 0; let turn = 1; let lastY = window.scrollY; let last = 0; let raf = 0; let inView = false;
+
+    const fill = () => {                 // clone each list until the row can loop without a gap
+      rows.forEach((r) => {
+        r.track.querySelectorAll('.clients-list[aria-hidden]').forEach((n) => n.remove());
+        r.w = r.list.getBoundingClientRect().width || 1;
+        const copies = Math.max(1, Math.ceil((r.row.clientWidth * 2) / r.w));
+        for (let i = 0; i < copies; i += 1) {
+          const c = r.list.cloneNode(true);
+          c.setAttribute('aria-hidden', 'true');
+          r.track.append(c);
+        }
+      });
+    };
+
+    const frame = (t) => {
+      const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+      boost *= Math.pow(0.05, dt);       // scroll boost fades out within about a second
+      rows.forEach((r) => {
+        if (!r.drag) {
+          const target = (paused || r.hover) ? 0 : (BASE + boost) * r.dir * turn;
+          r.v += (target - r.v) * Math.min(1, dt * 3.5);
+          if (!target && Math.abs(r.v) < 1.5) r.v = 0;   // settle fully instead of creeping
+          r.x += r.v * dt;
+        }
+        const o = ((r.x % r.w) + r.w) % r.w;
+        r.track.style.transform = `translate3d(${(o - r.w).toFixed(2)}px,0,0)`;
+      });
+      raf = inView ? requestAnimationFrame(frame) : 0;
+    };
+    const start = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
+
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) start(); }).observe(clients);
+
+    window.addEventListener('scroll', () => {
+      const dy = window.scrollY - lastY; lastY = window.scrollY;
+      if (!inView || !dy) return;
+      turn = dy > 0 ? 1 : -1;
+      boost = Math.min(420, boost + Math.abs(dy) * 3);
+    }, { passive: true });
+
+    const clearActive = () => clients.querySelectorAll('.client.is-active').forEach((n) => n.classList.remove('is-active'));
+    rows.forEach((r) => {
+      r.row.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') r.hover = true; });
+      r.row.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') r.hover = false; });
+      r.row.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        r.drag = { start: e.clientX, x: e.clientX, t: performance.now(), moved: false, id: e.pointerId };
+      });
+      r.row.addEventListener('pointermove', (e) => {
+        const d = r.drag; if (!d || e.pointerId !== d.id) return;
+        const dx = e.clientX - d.x; const now = performance.now();
+        if (!d.moved && Math.abs(e.clientX - d.start) > 6) { d.moved = true; r.row.setPointerCapture(e.pointerId); r.row.classList.add('is-dragging'); }
+        if (d.moved) { r.x += dx; r.v = dx / Math.max(0.008, (now - d.t) / 1000); }
+        d.x = e.clientX; d.t = now;
+      });
+      const end = (e) => {
+        const d = r.drag; if (!d || e.pointerId !== d.id) return;
+        r.drag = null; r.row.classList.remove('is-dragging');
+        r.v = Math.max(-1400, Math.min(1400, r.v));   // let go: glide, then ease back to the drift
+        if (!d.moved && e.type === 'pointerup' && e.pointerType !== 'mouse') {   // tap on touch: show that client's name
+          const item = e.target.closest('.client'); const was = item && item.classList.contains('is-active');
+          clearActive(); if (item && !was) item.classList.add('is-active');
+        }
+      };
+      r.row.addEventListener('pointerup', end);
+      r.row.addEventListener('pointercancel', end);
+    });
+    document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.clients-row')) clearActive(); });
+
+    if (toggle) {
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => {
+        paused = !paused;
+        toggle.querySelector('span').textContent = paused ? 'Play' : 'Pause';
+        toggle.querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause');
+      });
+    }
+
+    let rt = 0;
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fill, 150); });
+    fill();
+  }
+
   /* ---------- How we work: progress line and active steps ---------- */
   const process = document.querySelector('[data-process]');
   if (process) {
