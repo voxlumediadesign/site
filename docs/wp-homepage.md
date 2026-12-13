@@ -53,6 +53,14 @@ To ship a change:
   (or several seconds pass). The page therefore renders fully without JS, and
   when the head script runs more than a second after navigation it skips the
   intro loader (`vxl-late`) instead of covering visible content.
+- AirLift also keeps a per-URL optimisation profile for pages it has
+  profiled (the front page among them). On such a URL it defers every
+  stylesheet and every inline `<style>` it does not recognise, and inlines the
+  critical CSS it computed for the old content. After the front page changes,
+  re-optimise (purge) AirLift for that URL, or exclude it from AirLift, or the
+  page renders unstyled for seconds. Stylesheets load through `@import` in an
+  inline `<style>` (not `<link>`), which AirLift leaves alone on unprofiled
+  pages.
 - Markup is compacted with single-quoted attributes to keep the saved JSON
   small; there are no double quotes in `widget.html`.
 - The preview page carries `noindex` until it goes live. On go-live, copy the
