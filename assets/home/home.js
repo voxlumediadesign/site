@@ -281,4 +281,106 @@
     window.addEventListener('resize', onScroll);
     update();
   }
+  /* ---------- Messages agent ----------
+     A static site cannot receive messages, so sending opens the visitor's own text or email app
+     with the message filled in. The greeting appears once per visit: after 5 s on wide screens,
+     or once the visitor has scrolled past the hero on phones and tablets. */
+  const chat = document.querySelector('[data-chat]');
+  if (chat) {
+    const PHONE = '+15715260060';
+    const EMAIL = 'sales@voxlumedia.com';
+    const toggle = chat.querySelector('[data-chat-toggle]');
+    const toggleLabel = chat.querySelector('[data-chat-toggle-label]');
+    const form = chat.querySelector('[data-chat-form]');
+    const text = form.querySelector('textarea');
+    const nameInput = form.querySelector('input[name="name"]');
+    const error = chat.querySelector('[data-chat-error]');
+    const echo = chat.querySelector('[data-chat-echo]');
+    const note = chat.querySelector('[data-chat-note]');
+    const body = chat.querySelector('[data-chat-body]');
+    const store = {
+      get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+      set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { /* private mode */ } },
+    };
+    chat.hidden = false;
+
+    const showTeaser = () => {
+      if (store.get('vx-chat-seen') || chat.classList.contains('is-open')) return;
+      chat.classList.add('has-teaser');
+    };
+    const hideTeaser = () => { chat.classList.remove('has-teaser'); store.set('vx-chat-seen', '1'); };
+
+    const setOpen = (state, focusBack) => {
+      chat.classList.toggle('is-open', state);
+      toggle.setAttribute('aria-expanded', String(state));
+      toggleLabel.textContent = state ? 'Close messages' : 'Open messages';
+      if (state) {
+        hideTeaser();
+        setTimeout(() => text.focus({ preventScroll: true }), 120);
+      } else if (focusBack) {
+        toggle.focus();
+      }
+    };
+
+    toggle.addEventListener('click', () => setOpen(!chat.classList.contains('is-open')));
+    chat.querySelector('[data-chat-open]').addEventListener('click', () => setOpen(true));
+    chat.querySelector('[data-chat-close]').addEventListener('click', () => setOpen(false, true));
+    chat.querySelector('[data-chat-dismiss]').addEventListener('click', () => { hideTeaser(); toggle.focus(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && chat.classList.contains('is-open')) setOpen(false, true);
+    });
+    if (mobileToggle) mobileToggle.addEventListener('click', () => setOpen(false));
+
+    chat.querySelectorAll('[data-chat-chip]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const topic = chip.textContent.trim();
+        text.value = text.value.trim() ? `${text.value.trim()}\n${topic}` : `${topic}. `;
+        chip.setAttribute('aria-pressed', 'true');
+        text.focus();
+        text.setSelectionRange(text.value.length, text.value.length);
+      });
+    });
+    text.addEventListener('input', () => { if (text.value.trim()) { error.hidden = true; text.removeAttribute('aria-invalid'); } });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const message = text.value.trim();
+      if (!message) {
+        error.hidden = false;
+        text.setAttribute('aria-invalid', 'true');
+        text.focus();
+        return;
+      }
+      const via = (e.submitter && e.submitter.value) || 'email';
+      const who = nameInput.value.trim();
+      const full = `Hi Voxlumedia${who ? `, this is ${who}` : ''}. ${message}`;
+      echo.textContent = message;
+      echo.hidden = false;
+      note.textContent = via === 'sms'
+        ? `Your text app should open with this message to +1 571-526-0060. If nothing opened, email ${EMAIL}.`
+        : `Your email app should open with this message to ${EMAIL}. If nothing opened, text or call +1 571-526-0060.`;
+      note.hidden = false;
+      body.scrollTop = body.scrollHeight;
+      const url = via === 'sms'
+        ? `sms:${PHONE}?&body=${encodeURIComponent(full)}`
+        : `mailto:${EMAIL}?subject=${encodeURIComponent('Website message')}&body=${encodeURIComponent(full)}`;
+      window.location.href = url;
+    });
+
+    if (!store.get('vx-chat-seen')) {
+      const wide = window.matchMedia('(min-width: 1081px) and (orientation: landscape)');
+      if (wide.matches) {
+        setTimeout(showTeaser, 5000);
+      } else {
+        const onPast = () => {
+          if (!hero || window.scrollY > hero.offsetTop + hero.offsetHeight - window.innerHeight * 0.5) {
+            window.removeEventListener('scroll', onPast);
+            setTimeout(showTeaser, 600);
+          }
+        };
+        window.addEventListener('scroll', onPast, { passive: true });
+        onPast();
+      }
+    }
+  }
 })();
