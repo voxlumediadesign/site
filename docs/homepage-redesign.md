@@ -18,6 +18,7 @@ This branch rebuilds the homepage `index.html` from the PRD ("Voxlumedia — Cin
 | `media/hero/ryan-avatar.webp` | Messages-agent avatar, cropped from frame 000 |
 | `media/hero/ryan-header-poster.webp` | Frame 000; shown without JavaScript, under reduced motion, and until the canvas is ready |
 | `tests/check_homepage_copy.py` + `tests/fixtures/homepage-content-baseline.json` | Copy-lock test (PRD section 4) |
+| `tests/check_asset_versions.py` | Checks, or with `--write` updates, the `?v=` content hashes on the CSS and JS URLs |
 
 ## Hero source (PRD 7.2)
 
@@ -76,6 +77,30 @@ Every second frame of the source is exported as a still (120 frames, 3° apart).
 Secondary buttons (outline and dark) use the same rolling label. The same effects run on keyboard focus. Under reduced motion they appear without movement.
 
 On wide screens, the hero buttons sit 76 px left of the launcher. On portrait screens, the scroll hint is shortened so it stays clear of the launcher.
+
+## Fix: broken buttons on the live preview (13 Dec 2026)
+
+**What happened.** After revision 3 went live, the owner saw huge arrow icons, doubled labels ("Book a free callBook a free call") and misplaced hero buttons. The browser had the page's previous `home.css` and `home.js` in its cache. GitHub Pages lets browsers reuse them for 10 minutes, and the URLs had not changed, so it combined the new HTML with the old styles and script. All the earlier checks opened the files straight from disk, where HTML, CSS and JS always match, so they could not catch this. The case was reproduced exactly by loading the new HTML with the previous CSS and JS.
+
+**Fixes.**
+- **Versioned asset URLs.** `index.html` now loads `home.css?v=<hash>` and `home.js?v=<hash>`, where the hash comes from the file's content, so a changed file always gets a new URL.
+  - `python3 tests/check_asset_versions.py --write` updates the hashes.
+  - Run without `--write`, it fails if they are out of date.
+- **Label copy added by the script.** The hidden copy of each button label (for the hover roll) and the second arrow are now added by `home.js`, and only once `home.css` has loaded. The HTML contains each label once.
+- **Fixed icon sizes.** Every inline icon has `width` and `height` attributes, so it stays small even without CSS.
+- **Old class kept.** `.btn-light` is styled again, so an older cached copy of the HTML still shows white buttons.
+
+**Scenarios tested** at 1547×747, the owner's window size:
+
+| Scenario | Result |
+| --- | --- |
+| New HTML with new CSS and JS | Correct |
+| New HTML when the CSS fails to load | Plain page, each label once, 14 px icons |
+| New HTML without JavaScript | Correct buttons, no hover roll |
+| Revision 3 HTML with the new CSS and JS | Correct |
+| Revision 2 HTML with the new CSS and JS | Correct |
+
+The full QA suite was run again and passes.
 
 ## Header UX-writing changes (approved by owner request)
 

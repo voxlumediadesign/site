@@ -7,6 +7,19 @@
   const mobileQuery = window.matchMedia('(max-width: 1080px)');
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
+  /* ---------- Buttons: add the hidden label copy and second arrow used by the hover animation. ---------- */
+  document.querySelectorAll('.btn').forEach((btn) => {
+    const label = btn.querySelector('.btn-label');
+    // Only when home.css has loaded (it clips the label); otherwise the copy would show as repeated text.
+    if (!label || label.children.length !== 1 || getComputedStyle(label).overflow !== 'hidden') return;
+    const copy = label.firstElementChild.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    label.appendChild(copy);
+    const icon = btn.querySelector('.btn-icon');
+    if (icon && icon.children.length === 1) icon.appendChild(icon.firstElementChild.cloneNode(true));
+    btn.classList.add('is-anim');
+  });
+
   /* ---------- Header: solid once the hero has scrolled past. ---------- */
   const header = document.querySelector('[data-header]');
   const hero = document.querySelector('[data-hero]');
