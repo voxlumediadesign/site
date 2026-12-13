@@ -61,6 +61,11 @@ To ship a change:
   page renders unstyled for seconds. Stylesheets load through `@import` in an
   inline `<style>` (not `<link>`), which AirLift leaves alone on unprofiled
   pages.
+- The LeadConnector chat loader carries `data-no-optimize="1"` and
+  `data-no-defer="1"`. Without them LiteSpeed serves it from
+  `wp-content/litespeed/js/`, and the loader then looks for the rest of the
+  widget there and the chat never appears.
+- AirLift is currently deactivated (it conflicted with the new front page).
 - Markup is compacted with single-quoted attributes to keep the saved JSON
   small; there are no double quotes in `widget.html`.
 - The preview page carries `noindex` until it goes live. On go-live, copy the

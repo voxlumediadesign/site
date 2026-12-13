@@ -32,8 +32,11 @@ SITE = "https://voxlumedia.com/"
 SCOPE = "#vxl-home"
 # Classes that home.js and the inline head script put on <html>.
 ROOT_CLASSES = ("js", "reduced", "is-loaded")
+# data-no-optimize / data-no-defer keep LiteSpeed from serving the loader from
+# its own cache folder: the loader finds the rest of the widget relative to
+# its own URL, so a local copy breaks the chat.
 LEADCONNECTOR = (
-    '<script src="https://widgets.leadconnectorhq.com/loader.js" '
+    '<script data-no-optimize="1" data-no-defer="1" src="https://widgets.leadconnectorhq.com/loader.js" '
     'data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" '
     'data-widget-id="683757ac5b2be2066805ba09"></script>'
 )
