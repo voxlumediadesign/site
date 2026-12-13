@@ -372,6 +372,7 @@ em { font-style: normal; color: var(--muted); }
   .hero-left { top: calc(var(--header-h) + .75rem); bottom: auto; right: var(--pad); max-width: none; }
   .hero-hi { margin-bottom: .7rem; }
   .hero-title { font-size: clamp(2.1rem, 10vw, 5.4rem); }
+  .js:not(.reduced) .hero-title { font-size: clamp(2.1rem, 11vw, 5.4rem); }
   .hero-right { top: auto; bottom: calc(var(--pad) + 120px); left: var(--pad); right: var(--pad); width: auto; }
   .hero-tag { display: none; }
   .hero-desc { max-width: 36ch; }
@@ -577,4 +578,36 @@ html:not(.js) .hero-scroll { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .chat-ring { animation: none; }
+}
+
+/* ---------- Hero headline: "We" + a word that morphs on scroll ---------- */
+:root { --flame: #ff8a00; --flame-hi: #ffb020; }
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.hero-title em { font-style: normal; color: var(--flame); }
+.hero-title-morph { display: none; }
+.js:not(.reduced) .hero-title-morph { display: block; }
+.js:not(.reduced) .hero-title-static { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.js.is-loaded .hero-title-morph .line > span { transition-delay: .3s; }
+
+.morph {
+  position: relative; display: inline-block; vertical-align: top;
+  color: var(--flame);
+  filter: drop-shadow(0 0 22px rgba(255, 138, 0, .38));
+}
+.morph-ink { display: inline-grid; text-shadow: none; }
+.morph-word { grid-area: 1 / 1; white-space: nowrap; }
+.morph-word:empty { display: none; }
+/* During a change the two words blur into each other; the threshold filter turns the blur into a liquid edge. */
+.morph-ink.is-morphing { filter: url(#morph-threshold); }
+.morph-scan {
+  position: absolute; top: -8%; bottom: -8%; left: 0; width: 18%; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 210, 120, .0) 20%, rgba(255, 236, 200, .9) 50%, rgba(255, 210, 120, 0) 80%, transparent);
+  mix-blend-mode: screen; transform: translateX(-120%) skewX(-14deg);
+}
+.morph.is-morphing .morph-scan { animation: morph-scan .8s cubic-bezier(.5, 0, .2, 1) forwards; }
+@keyframes morph-scan {
+  0% { opacity: 0; transform: translateX(-120%) skewX(-14deg); }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(560%) skewX(-14deg); }
 }

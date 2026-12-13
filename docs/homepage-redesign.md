@@ -78,6 +78,30 @@ Secondary buttons (outline and dark) use the same rolling label. The same effect
 
 On wide screens, the hero buttons sit 76 px left of the launcher. On portrait screens, the scroll hint is shortened so it stays clear of the launcher.
 
+## Hero headline morph (revision 4, owner request)
+
+**What it does.** The headline now reads "WE" plus one word in orange: DESIGN → BUILD → GROW. The orange (`#ff8a00`) is sampled from the owner's reference. The word changes as the visitor scrolls through the hero:
+
+| Scroll position in the hero | Word |
+| --- | --- |
+| 0–27 % | Design |
+| 27–54 % | Build |
+| 54 % to the end | Grow |
+
+The text fades out from 80 %, as before.
+
+**The morph.**
+- The old and new words blur into each other over 0.75 s.
+- An SVG threshold filter (`#morph-threshold`) turns the blur into a sharp, liquid edge.
+- A light scan line sweeps across the word during the change.
+- The filter is on only while a change runs, so the resting text keeps its normal anti-aliasing.
+- A change always finishes; if the visitor has scrolled on, the next change follows straight away.
+
+**Accessibility and fallbacks.**
+- The H1 keeps the full text "We design, build & grow" for screen readers.
+- The animated copy is `aria-hidden`.
+- Without JavaScript or under reduced motion, the full two-line headline shows, with the three verbs in orange.
+
 ## Fix: broken buttons on the live preview (13 Dec 2026)
 
 **What happened.** After revision 3 went live, the owner saw huge arrow icons, doubled labels ("Book a free callBook a free call") and misplaced hero buttons. The browser had the page's previous `home.css` and `home.js` in its cache. GitHub Pages lets browsers reuse them for 10 minutes, and the URLs had not changed, so it combined the new HTML with the old styles and script. All the earlier checks opened the files straight from disk, where HTML, CSS and JS always match, so they could not catch this. The case was reproduced exactly by loading the new HTML with the previous CSS and JS.

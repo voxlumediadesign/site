@@ -93,6 +93,60 @@
     setTimeout(() => root.classList.add('is-loaded'), reduceMotionQuery.matches ? 0 : 250);
   };
 
+  /* ---------- Hero headline: liquid morph between Design / Build / Grow ----------
+     Two copies of the word blur into each other; an SVG threshold filter turns the blur
+     into a sharp, liquid edge. A change always finishes, then catches up with the latest word. */
+  const morphEl = document.querySelector('[data-morph]');
+  const heroWord = (() => {
+    if (!morphEl) return { set: () => {} };
+    const words = morphEl.dataset.words.split('|');
+    const ink = morphEl.querySelector('.morph-ink');
+    const [a, b] = ink.querySelectorAll('.morph-word');
+    const DUR = 750;
+    let shown = 0;
+    let wanted = 0;
+    let running = false;
+    const blur = (f) => (f <= 0 ? 100 : Math.min(8 / f - 8, 100));
+    const run = () => {
+      if (running || wanted === shown) return;
+      running = true;
+      const to = wanted;
+      a.textContent = words[shown];
+      b.textContent = words[to];
+      ink.classList.add('is-morphing');
+      morphEl.classList.remove('is-morphing');
+      void morphEl.offsetWidth;                       // restart the scan-line animation
+      morphEl.classList.add('is-morphing');
+      const t0 = performance.now();
+      const step = (now) => {
+        const t = clamp((now - t0) / DUR, 0, 1);
+        const f = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        b.style.filter = `blur(${blur(f)}px)`;
+        b.style.opacity = `${Math.pow(f, 0.4) * 100}%`;
+        a.style.filter = `blur(${blur(1 - f)}px)`;
+        a.style.opacity = `${Math.pow(1 - f, 0.4) * 100}%`;
+        if (t < 1) { requestAnimationFrame(step); return; }
+        a.textContent = words[to];
+        b.textContent = '';
+        a.style.filter = ''; a.style.opacity = ''; b.style.filter = ''; b.style.opacity = '';
+        ink.classList.remove('is-morphing');
+        shown = to;
+        running = false;
+        run();
+      };
+      requestAnimationFrame(step);
+    };
+    return {
+      set(i, instant) {
+        wanted = clamp(i, 0, words.length - 1);
+        if (instant && !running) { shown = wanted; a.textContent = words[shown]; return; }
+        run();
+      },
+    };
+  })();
+  /* Scroll share of each word inside the hero (the text fades out after 80 %). */
+  const wordFor = (p) => (p < 0.27 ? 0 : p < 0.54 ? 1 : 2);
+
   /* ---------- Hero: scroll turns the mascot (image sequence on a canvas) ---------- */
   const canvas = document.querySelector('[data-hero-canvas]');
   const poster = document.querySelector('.hero-poster');
@@ -223,6 +277,7 @@
       draw(false);
       if (progressEl) progressEl.style.setProperty('--p', p.toFixed(3));
       if (degEl) degEl.textContent = `${String(Math.round(p * 360)).padStart(3, '0')}°`;
+      heroWord.set(wordFor(p), !introDone);
       const fade = clamp(1 - (p - 0.8) / 0.15, 0, 1);
       fades.forEach((el) => { el.style.opacity = introDone ? fade.toFixed(3) : ''; el.style.visibility = fade === 0 ? 'hidden' : ''; });
     };
