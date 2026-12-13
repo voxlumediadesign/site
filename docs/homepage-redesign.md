@@ -93,7 +93,12 @@ The text fades out from 80 %, as before.
 **The morph.**
 - The old and new words blur into each other over 0.75 s.
 - An SVG threshold filter (`#morph-threshold`) turns the blur into a sharp, liquid edge.
-- A light scan line sweeps across the word during the change.
+- After each change settles (and once after the intro), a soft shine sweeps across the word. It is built from layer blending, not a rectangle:
+  - two copies of the word are stacked over it, each filled with a moving light gradient that is clipped to the letter shapes (`background-clip: text`);
+  - the copies blend with `mix-blend-mode: screen`, so only the band brightens the letters and the rest stays pure orange;
+  - the lower copy is blurred to give a gentle bloom; the upper copy is the sharp highlight;
+  - the morph threshold filter was softened so letter edges stay smooth during the change.
+- Reduced motion: no morph and no shine.
 - The filter is on only while a change runs, so the resting text keeps its normal anti-aliasing.
 - A change always finishes; if the visitor has scrolled on, the next change follows straight away.
 

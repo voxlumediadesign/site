@@ -599,15 +599,25 @@ html:not(.js) .hero-scroll { display: none; }
 .morph-word:empty { display: none; }
 /* During a change the two words blur into each other; the threshold filter turns the blur into a liquid edge. */
 .morph-ink.is-morphing { filter: url(#morph-threshold); }
-.morph-scan {
-  position: absolute; top: -8%; bottom: -8%; left: 0; width: 18%; pointer-events: none; opacity: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 210, 120, .0) 20%, rgba(255, 236, 200, .9) 50%, rgba(255, 210, 120, 0) 80%, transparent);
-  mix-blend-mode: screen; transform: translateX(-120%) skewX(-14deg);
+/* Shine: two copies of the word, clipped to the letters (background-clip: text) and blended with
+   "screen", so light only lands on the glyphs. The specular copy is a narrow bright band; the bloom
+   copy is the same band blurred, for the soft glow around it. No rectangle edges anywhere. */
+.morph-shine { position: absolute; inset: 0; display: grid; pointer-events: none; opacity: 0; }
+.morph-shine > span { grid-area: 1 / 1; mix-blend-mode: screen; }
+.morph-shine, .morph-shine * { text-shadow: none; }   /* the headline's shadow would otherwise tint the whole word */
+.morph-shine > span > span {
+  display: block; white-space: nowrap;
+  color: transparent; -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(105deg,
+    rgba(255, 240, 210, 0) 0%, rgba(255, 240, 210, 0) 44%,
+    rgba(255, 220, 160, .45) 47.5%, rgba(255, 252, 244, 1) 50%, rgba(255, 220, 160, .45) 52.5%,
+    rgba(255, 240, 210, 0) 56%, rgba(255, 240, 210, 0) 100%);
+  background-size: 260% 100%; background-repeat: no-repeat; background-position: 130% 0;
+  -webkit-background-clip: text; background-clip: text;
 }
-.morph.is-morphing .morph-scan { animation: morph-scan .8s cubic-bezier(.5, 0, .2, 1) forwards; }
-@keyframes morph-scan {
-  0% { opacity: 0; transform: translateX(-120%) skewX(-14deg); }
-  20% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { opacity: 0; transform: translateX(560%) skewX(-14deg); }
-}
+/* Bloom: the blur sits on the wrapper, so the letters are clipped first and then softened. */
+.morph-shine-bloom { filter: blur(10px); opacity: .7; }
+.morph.is-shining .morph-shine { animation: shine-fade 1.3s ease-out forwards; }
+.morph.is-shining .morph-shine > span > span { animation: shine-move 1.3s cubic-bezier(.45, .05, .25, 1) forwards; }
+@keyframes shine-move { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+@keyframes shine-fade { 0% { opacity: 0; } 18% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }

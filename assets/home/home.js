@@ -91,17 +91,26 @@
     if (countEl) countEl.textContent = '100';
     if (barEl) barEl.style.setProperty('--p', 1);
     setTimeout(() => root.classList.add('is-loaded'), reduceMotionQuery.matches ? 0 : 250);
+    if (!reduceMotionQuery.matches) setTimeout(() => heroWord.shine(), 1500);   // once the headline has risen in
   };
 
   /* ---------- Hero headline: liquid morph between Design / Build / Grow ----------
      Two copies of the word blur into each other; an SVG threshold filter turns the blur
-     into a sharp, liquid edge. A change always finishes, then catches up with the latest word. */
+     into a liquid edge. A change always finishes, then catches up with the latest word.
+     When the word settles, a light sweeps across the letters (see .morph-shine in home.css). */
   const morphEl = document.querySelector('[data-morph]');
   const heroWord = (() => {
-    if (!morphEl) return { set: () => {} };
+    if (!morphEl) return { set: () => {}, shine: () => {} };
     const words = morphEl.dataset.words.split('|');
     const ink = morphEl.querySelector('.morph-ink');
     const [a, b] = ink.querySelectorAll('.morph-word');
+    const shineCopies = morphEl.querySelectorAll('.morph-shine > span > span');
+    const shine = () => {
+      shineCopies.forEach((el) => { el.textContent = words[shown]; });
+      morphEl.classList.remove('is-shining');
+      void morphEl.offsetWidth;                       // restart the animation
+      morphEl.classList.add('is-shining');
+    };
     const DUR = 750;
     let shown = 0;
     let wanted = 0;
@@ -113,10 +122,8 @@
       const to = wanted;
       a.textContent = words[shown];
       b.textContent = words[to];
+      morphEl.classList.remove('is-shining');
       ink.classList.add('is-morphing');
-      morphEl.classList.remove('is-morphing');
-      void morphEl.offsetWidth;                       // restart the scan-line animation
-      morphEl.classList.add('is-morphing');
       const t0 = performance.now();
       const step = (now) => {
         const t = clamp((now - t0) / DUR, 0, 1);
@@ -132,11 +139,12 @@
         ink.classList.remove('is-morphing');
         shown = to;
         running = false;
-        run();
+        if (wanted === shown) shine(); else run();
       };
       requestAnimationFrame(step);
     };
     return {
+      shine,
       set(i, instant) {
         wanted = clamp(i, 0, words.length - 1);
         if (instant && !running) { shown = wanted; a.textContent = words[shown]; return; }
