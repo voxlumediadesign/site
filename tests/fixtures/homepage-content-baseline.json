@@ -4,11 +4,11 @@
     "rewritten_strings": {
       "Architecture": "Services",
       "Vox Solutions": "Solutions",
-      "Initiate Project": "Book a free call",
+      "Initiate Project": "Free consultation",
       "READY TO ASSIST": "Hi, we’re Voxlumedia",
       "Beyond Digital Boundaries": "We design, build & grow",
       "We engineer high-performance platforms, integrate intelligent automation, and deploy data-driven strategies to dominate the digital dimension.": "Websites, smart automation and marketing from one team, built to bring you more customers.",
-      "Book a Strategy Call": "Book a free call",
+      "Book a Strategy Call": "Free consultation",
       "Explore Industry Suites": "See our work"
     },
     "added_strings": [
@@ -17,7 +17,7 @@
       "Scroll to spin Ryan (decorative scroll hint, aria-hidden)",
       "Loading (decorative preloader, aria-hidden)",
       "Skip to content (accessibility)",
-      "Messages agent (owner request, 13 Dec 2026): \"Hi there, have a question? Text us here.\" (same greeting as the live site's chat widget), \"Ryan · Voxlumedia\", \"Messages go straight to our team.\", \"Pick a topic or type a message. Press send and your text or email app opens, ready to go.\", quick topics, form labels, \"Send as text\", \"Send by email\", \"Prefer to talk? Book a free call\"",
+      "Messages agent (owner request, 13 Dec 2026): \"Hi there, have a question? Text us here.\" (same greeting as the live site's chat widget), \"Ryan · Voxlumedia\", \"Messages go straight to our team.\", \"Pick a topic or type a message. Press send and your text or email app opens, ready to go.\", quick topics, form labels, \"Send as text\", \"Send by email\", \"Prefer to talk? Free consultation\"",
       "Client logos (owner request, 13 Dec 2026): section \"Brands we’ve worked with\", note \"From local diners to IT firms: businesses that trusted us to design, build and grow.\", a Pause / Play button for the moving rows, and each client’s name with the line of business printed on its own logo (e.g. \"Yemeni restaurant\", \"Wholesale food importer\")."
     ],
     "removed_strings": [
