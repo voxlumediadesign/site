@@ -1,20 +1,21 @@
 {
   "approved_changes": {
-    "reason": "Owner request (13 Dec 2026): improve UX writing in the header (navigation + hero). PRD 4.7: remove fake dashboard figures.",
+    "reason": "Owner request (13 Dec 2026): improve UX writing in the header (navigation + hero), keep hero text short, and avoid the word 'AI' in the header. PRD 4.7: remove fake dashboard figures.",
     "rewritten_strings": {
       "Architecture": "Services",
       "Vox Solutions": "Solutions",
       "Initiate Project": "Book a free call",
-      "READY TO ASSIST": "Digital agency for growing businesses",
-      "Beyond Digital Boundaries": "Websites, AI and marketing that turn visitors into customers.",
-      "We engineer high-performance platforms, integrate intelligent automation, and deploy data-driven strategies to dominate the digital dimension.": "One team designs your website, sets up AI assistants that answer and follow up with every lead, and runs the SEO and campaigns that bring buyers to you.",
-      "Book a Strategy Call": "Book a free strategy call",
-      "Explore Industry Suites": "Find your industry suite"
+      "READY TO ASSIST": "Hi, we’re Voxlumedia",
+      "Beyond Digital Boundaries": "We design, build & grow",
+      "We engineer high-performance platforms, integrate intelligent automation, and deploy data-driven strategies to dominate the digital dimension.": "Websites, smart automation and marketing from one team, built to bring you more customers.",
+      "Book a Strategy Call": "Book a free call",
+      "Explore Industry Suites": "See our work"
     },
     "added_strings": [
-      "Free consultation with our team. Pick a time that works for you.",
+      "Your digital success, engineered",
       "All services",
-      "Pause video / Play video (control label)",
+      "Scroll to spin Ryan (decorative scroll hint, aria-hidden)",
+      "Loading (decorative preloader, aria-hidden)",
       "Skip to content (accessibility)"
     ],
     "removed_strings": [
@@ -40,7 +41,9 @@
     ],
     "removed_links": [],
     "notes": [
-      "\"Voxlumedia mascot\" was the alt text of the old static hero image, which is replaced by the decorative Ryan video (aria-hidden)."
+      "\"Voxlumedia mascot\" was the alt text of the old static hero image, which is replaced by the decorative scroll-driven Ryan animation (canvas, aria-hidden).",
+      "Header menu only: group title \"AI & Automation\" is shown as \"Automation\" and the link \"AI Virtual Assistant\" as \"Virtual Assistant\" (owner asked to avoid the word AI in the header). Both original strings still appear in the Capabilities section, which is unchanged.",
+      "\"Your digital success, engineered\" and \"We design, build & grow\" come from Voxlumedia's existing brand taglines."
     ]
   },
   "source": "https://voxlumedia.com/ (static snapshot, 2026-12-11; text verified identical to live on 2026-12-13)",

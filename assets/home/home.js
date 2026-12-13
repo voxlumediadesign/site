@@ -1,17 +1,25 @@
-/* Voxlumedia homepage: progressive enhancement. Without this script, all content and links still work. */
+/* Voxlumedia homepage: progressive enhancement. Without this script, all content and links still work
+   (the hero shows a still poster and the loader never appears). */
 (() => {
   'use strict';
   const root = document.documentElement;
   const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const mobileQuery = window.matchMedia('(max-width: 1023px)');
+  const mobileQuery = window.matchMedia('(max-width: 1080px)');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-  /* Header: becomes solid after the top of the hero. */
+  /* ---------- Header: solid once the hero has scrolled past. ---------- */
   const header = document.querySelector('[data-header]');
-  const setHeader = () => header && header.classList.toggle('is-solid', window.scrollY > 24);
+  const hero = document.querySelector('[data-hero]');
+  const setHeader = () => {
+    if (!header) return;
+    const limit = hero ? hero.offsetTop + hero.offsetHeight - (header.offsetHeight || 72) : 24;
+    header.classList.toggle('is-solid', window.scrollY > limit || header.classList.contains('menu-open'));
+  };
   setHeader();
   window.addEventListener('scroll', setHeader, { passive: true });
+  window.addEventListener('resize', setHeader);
 
-  /* Desktop dropdowns: click/Enter/Space toggle, Escape closes, hover opens on fine pointers. */
+  /* ---------- Desktop dropdowns ---------- */
   const menuItems = [...document.querySelectorAll('.nav-item.has-menu')];
   const closeAll = (except) => menuItems.forEach((item) => {
     if (item === except) return;
@@ -33,22 +41,16 @@
     }
     item.addEventListener('focusout', (e) => { if (!item.contains(e.relatedTarget)) open(false); });
   });
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    const openItem = menuItems.find((i) => i.classList.contains('is-open'));
-    if (openItem) { closeAll(); openItem.querySelector('button').focus(); }
-    if (mobileToggle && mobileToggle.getAttribute('aria-expanded') === 'true') { setMobile(false); mobileToggle.focus(); }
-  });
-  document.addEventListener('click', (e) => { if (!e.target.closest('.nav-item.has-menu')) closeAll(); });
 
-  /* Mobile menu. */
+  /* ---------- Mobile menu ---------- */
   const mobileToggle = document.querySelector('[data-menu-toggle]');
   const mobileMenu = document.querySelector('[data-mobile-menu]');
   const setMobile = (state) => {
     mobileToggle.setAttribute('aria-expanded', String(state));
     mobileToggle.querySelector('.sr-only').textContent = state ? 'Close menu' : 'Open menu';
     mobileMenu.hidden = !state;
-    header.classList.toggle('is-solid', state || window.scrollY > 24);
+    header.classList.toggle('menu-open', state);
+    setHeader();
     document.body.style.overflow = state ? 'hidden' : '';
   };
   if (mobileToggle && mobileMenu) {
@@ -57,56 +59,189 @@
     mobileQuery.addEventListener('change', (e) => { if (!e.matches) setMobile(false); });
   }
 
-  /* Hero video: poster first; video attaches only when motion and data allow. */
-  const media = document.querySelector('[data-hero-media]');
-  const video = document.querySelector('[data-hero-video]');
-  const toggle = document.querySelector('[data-video-toggle]');
-  if (media && video && toggle) {
-    const label = toggle.querySelector('.vt-label');
-    const saveData = navigator.connection && navigator.connection.saveData === true;
-    let userPaused = false;
-    let inView = true;
-    let loaded = false;
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const openItem = menuItems.find((i) => i.classList.contains('is-open'));
+    if (openItem) { closeAll(); openItem.querySelector('button').focus(); }
+    if (mobileToggle && mobileToggle.getAttribute('aria-expanded') === 'true') { setMobile(false); mobileToggle.focus(); }
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.nav-item.has-menu')) closeAll(); });
 
-    const setToggle = (paused) => {
-      toggle.setAttribute('aria-pressed', String(paused));
-      label.textContent = paused ? 'Play video' : 'Pause video';
-    };
-    const load = () => {
-      if (loaded) return;
-      loaded = true;
-      const canWebm = video.canPlayType('video/webm; codecs="vp9"');
-      const src = mobileQuery.matches ? video.dataset.srcMobile : (canWebm ? video.dataset.srcWebm : video.dataset.srcDesktop);
-      video.src = src;
-      video.preload = 'auto';
-    };
-    const play = () => {
-      if (userPaused || !inView || document.hidden) return;
-      load();
-      const p = video.play();
-      if (p && p.catch) p.catch(() => { setToggle(true); });
-    };
-    video.addEventListener('playing', () => { media.classList.add('is-playing'); setToggle(false); });
-    video.addEventListener('pause', () => { if (userPaused) setToggle(true); });
-    video.addEventListener('error', () => { media.classList.remove('is-playing'); toggle.hidden = true; }, true);
+  /* ---------- Loader + hero intro ---------- */
+  const loader = document.querySelector('[data-loader]');
+  const countEl = document.querySelector('[data-loader-count]');
+  const barEl = document.querySelector('[data-loader-bar]');
+  let introDone = false;
+  const finishIntro = () => {
+    if (introDone) return;
+    introDone = true;
+    if (countEl) countEl.textContent = '100';
+    if (barEl) barEl.style.setProperty('--p', 1);
+    setTimeout(() => root.classList.add('is-loaded'), reduceMotionQuery.matches ? 0 : 250);
+  };
 
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-      if (video.paused) { userPaused = false; play(); } else { userPaused = true; video.pause(); setToggle(true); }
+  /* ---------- Hero: scroll turns the mascot (image sequence on a canvas) ---------- */
+  const canvas = document.querySelector('[data-hero-canvas]');
+  const poster = document.querySelector('.hero-poster');
+  const progressEl = document.querySelector('[data-hero-progress]');
+  const degEl = document.querySelector('[data-hero-deg]');
+  const fades = [...document.querySelectorAll('.hero-left, .hero-right')];
+
+  if (!hero || !canvas || reduceMotionQuery.matches || !canvas.getContext) {
+    finishIntro();
+  } else {
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const count = Number(canvas.dataset.frameCount) || 120;
+    const small = window.innerWidth < 1024 || (navigator.connection && navigator.connection.saveData === true);
+    const base = small ? canvas.dataset.framesMobile : canvas.dataset.framesDesktop;
+    const frames = new Array(count);
+    const loaded = new Array(count).fill(false);
+    const BG = '#010b24';
+    let current = -1;
+    let target = 0;
+    let cw = 0;
+    let ch = 0;
+    let dpr = 1;
+    let raf = 0;
+
+    /* Load order: first frame, then coarse to fine, so any scroll position has a near frame early. */
+    const order = [];
+    const seen = new Set();
+    [count, 8, 4, 2, 1].forEach((step) => {
+      for (let i = 0; i < count; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); }
     });
+    const essential = order.filter((i) => i % 8 === 0);   // 15 frames gate the loader
 
-    const autoplayAllowed = !reduceMotionQuery.matches && !saveData;
-    if (autoplayAllowed) play(); else { userPaused = true; setToggle(true); }
+    let essentialDone = 0;
+    let shown = 0;
+    const started = performance.now();
+    const tickCounter = () => {
+      if (introDone) return;
+      const goal = Math.round((essentialDone / essential.length) * 100);
+      shown += Math.max(1, Math.round((goal - shown) * 0.18));
+      shown = Math.min(shown, goal);
+      if (countEl) countEl.textContent = String(shown).padStart(2, '0');
+      if (barEl) barEl.style.setProperty('--p', (shown / 100).toFixed(3));
+      if (shown >= 100 && performance.now() - started > 700) { finishIntro(); return; }
+      requestAnimationFrame(tickCounter);
+    };
+    requestAnimationFrame(tickCounter);
+    setTimeout(finishIntro, 3500);                          // never hold the page longer than this
 
-    reduceMotionQuery.addEventListener('change', (e) => { if (e.matches) { userPaused = true; video.pause(); setToggle(true); } });
-    new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      if (inView) play(); else if (!video.paused) video.pause();
-    }, { threshold: 0.15 }).observe(media);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); else play(); });
+    const nearestLoaded = (i) => {
+      for (let d = 0; d < count; d += 1) {
+        const a = (i + d) % count;
+        const b = (i - d + count) % count;
+        if (loaded[a]) return a;
+        if (loaded[b]) return b;
+      }
+      return -1;
+    };
+
+    /* Fit: on wide screens the frame fills ~94% of the height, sitting on the bottom edge.
+       On portrait screens it is cropped to the body (about 1.8x the width) and placed below the headline. */
+    const layout = () => {
+      const iw = 1280;
+      const ih = 720;
+      let dh;
+      let dw;
+      let dy;
+      if (cw / ch >= 1) {
+        dh = ch * 0.94;
+        dw = dh * (iw / ih);
+        dy = ch - dh;
+      } else {
+        dw = cw * 1.8;
+        dh = dw * (ih / iw);
+        if (dh > ch * 0.55) { dh = ch * 0.55; dw = dh * (iw / ih); }
+        dy = ch * 0.6 - dh / 2;
+      }
+      return { dx: (cw - dw) / 2, dy, dw, dh };
+    };
+
+    const feather = (r) => {
+      const fx = r.dw * 0.1;
+      const ft = r.dh * 0.1;
+      const fb = r.dh * 0.16;
+      const edge = (x0, y0, x1, y1, x, y, w, h) => {
+        const g = ctx.createLinearGradient(x0, y0, x1, y1);
+        g.addColorStop(0, BG);
+        g.addColorStop(1, 'rgba(1, 11, 36, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(x, y, w, h);
+      };
+      if (r.dx > -fx) edge(r.dx, 0, r.dx + fx, 0, r.dx, r.dy, fx, r.dh);
+      if (r.dx + r.dw < cw + fx) edge(r.dx + r.dw, 0, r.dx + r.dw - fx, 0, r.dx + r.dw - fx, r.dy, fx, r.dh);
+      if (r.dy > -ft) edge(0, r.dy, 0, r.dy + ft, r.dx, r.dy, r.dw, ft);
+      if (r.dy + r.dh < ch) edge(0, r.dy + r.dh, 0, r.dy + r.dh - fb, r.dx, r.dy + r.dh - fb, r.dw, fb);
+    };
+
+    const draw = (force) => {
+      const idx = nearestLoaded(target);
+      if (idx < 0 || (idx === current && !force)) return;
+      current = idx;
+      const r = layout();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = BG;
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.drawImage(frames[idx], r.dx, r.dy, r.dw, r.dh);
+      feather(r);
+      if (!canvas.classList.contains('is-ready')) {
+        canvas.classList.add('is-ready');
+        if (poster) poster.classList.add('is-hidden');
+      }
+    };
+
+    const resize = () => {
+      const stage = canvas.parentElement;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = stage.clientWidth;
+      ch = stage.clientHeight;
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+      draw(true);
+    };
+
+    const update = () => {
+      raf = 0;
+      const total = hero.offsetHeight - (canvas.parentElement.clientHeight || window.innerHeight);
+      const p = total > 0 ? clamp(-hero.getBoundingClientRect().top / total, 0, 1) : 0;
+      target = Math.min(count - 1, Math.round(p * (count - 1)));
+      draw(false);
+      if (progressEl) progressEl.style.setProperty('--p', p.toFixed(3));
+      if (degEl) degEl.textContent = `${String(Math.round(p * 360)).padStart(3, '0')}°`;
+      const fade = clamp(1 - (p - 0.8) / 0.15, 0, 1);
+      fades.forEach((el) => { el.style.opacity = introDone ? fade.toFixed(3) : ''; el.style.visibility = fade === 0 ? 'hidden' : ''; });
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+
+    let next = 0;
+    const loadNext = () => {
+      if (next >= order.length) return;
+      const i = order[next];
+      next += 1;
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        frames[i] = img;
+        loaded[i] = true;
+        if (i % 8 === 0) essentialDone += 1;
+        if (i === 0 || Math.abs(i - target) <= 4) draw(true);
+        loadNext();
+      };
+      img.onerror = () => { if (i % 8 === 0) essentialDone += 1; loadNext(); };
+      img.src = `${base}${String(i).padStart(3, '0')}.webp`;
+    };
+    for (let k = 0; k < 6; k += 1) loadNext();               // six requests in flight
+
+    resize();
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => { resize(); onScroll(); });
+    reduceMotionQuery.addEventListener('change', (e) => { if (e.matches) window.location.reload(); });
   }
 
-  /* Reveal on scroll with a capped stagger per group. */
+  /* ---------- Reveal on scroll ---------- */
   const reveals = [...document.querySelectorAll('.reveal')];
   if (!('IntersectionObserver' in window) || reduceMotionQuery.matches) {
     reveals.forEach((el) => el.classList.add('is-in'));
@@ -126,7 +261,7 @@
     reveals.forEach((el) => io.observe(el));
   }
 
-  /* How we work: highlight the step nearest the viewport centre and fill the progress line. */
+  /* ---------- How we work: progress line and active steps ---------- */
   const process = document.querySelector('[data-process]');
   if (process) {
     const steps = [...process.querySelectorAll('[data-step]')];
@@ -136,7 +271,7 @@
       ticking = false;
       const rect = process.getBoundingClientRect();
       const vh = window.innerHeight;
-      const progress = Math.min(1, Math.max(0, (vh * 0.75 - rect.top) / (rect.height * 0.9)));
+      const progress = clamp((vh * 0.75 - rect.top) / (rect.height * 0.9), 0, 1);
       if (fill) fill.style.setProperty('--progress', reduceMotionQuery.matches ? 1 : progress.toFixed(3));
       const active = Math.min(steps.length - 1, Math.floor(progress * steps.length));
       steps.forEach((s, i) => s.classList.toggle('is-active', progress > 0 && i <= active));
