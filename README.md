@@ -22,3 +22,11 @@ The links between pages have been rewritten to relative paths, so the copy can b
 This is a static snapshot, so the WordPress features that need a server don't work: the booking form (LatePoint /
 LeadConnector), the MetForm forms, the SureCart cart and checkout, comments, and search.
 Links to subdomains (VoxCard, VoxAudit, VoxSpin) and to third parties still point to the live site.
+
+## Workflow
+
+- `main` is the **staging** site, published by GitHub Pages at https://voxlumediadesign.github.io/site/. Changes go straight to `main`.
+- **Production** is voxlumedia.com (WordPress on Hostinger). It is not touched from this repository yet.
+- Before pushing a homepage change, run:
+  - `python3 tests/check_homepage_copy.py`: copy lock;
+  - `python3 tests/check_asset_versions.py --write`: refreshes the `?v=` cache-busting hashes after any change to `assets/home/`.
