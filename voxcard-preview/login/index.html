@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Sign in | VoxCard by Voxlumedia</title>
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap">
+<link rel="preload" as="image" href="../assets/card-black.jpg">
+<style>
+/* Tokens copied from the VoxCard landing (.vox-landing) */
+:root{
+  --ink:#0a0a0b;--ink-2:#121214;--ink-3:#1a1a1d;--line:#26262b;
+  --paper:#ffffff;--paper-2:#f5f4f1;--paper-line:#e6e3dc;
+  --gold:#c9b48a;--gold-2:#e2d2ad;--gold-deep:#a48c5c;
+  --text:#f4f4f5;--muted:#a1a1aa;--dim:#71717a;--dark-text:#111113;--dark-muted:#5b5b63;
+  --display:"Montserrat",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--ink);color:var(--dark-text);font:15px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+html[lang=ar] body{font-family:"Noto Sans Arabic",var(--body)}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- One-screen shell ---------- */
+.shell{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(440px,.92fr);height:100vh;height:100dvh}
+
+/* ---------- Showcase (dark, like the landing hero) ---------- */
+.show{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;
+  padding:clamp(20px,3.2vh,34px) clamp(24px,4vw,56px);color:var(--text);
+  background:radial-gradient(70% 55% at 62% 58%,rgba(201,180,138,.16),transparent 70%),radial-gradient(60% 50% at 0 0,#17150f,transparent 70%),var(--ink)}
+.show::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(1.2px 1.2px at 20px 30px,#e2d2ad,transparent),radial-gradient(1px 1px at 140px 90px,#c9b48a,transparent),radial-gradient(1.4px 1.4px at 80px 190px,rgba(226,210,173,.7),transparent);
+  background-size:230px 260px;animation:dust 26s linear infinite}
+@keyframes dust{to{background-position:0 -260px}}
+.brand{display:inline-block;line-height:0;width:max-content}
+.brand img{height:clamp(30px,4.4vh,42px);width:auto}
+.show-copy{margin-top:clamp(18px,4.5vh,56px)}
+.eyebrow{display:inline-block;font:700 .72rem/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.show h1{margin:14px 0 0;font:900 clamp(2rem,min(4.1vw,6.4vh),3.7rem)/.98 var(--display);letter-spacing:-.025em;text-transform:uppercase}
+.show h1 em{font-style:normal;color:var(--gold);display:block}
+.show-sub{margin:14px 0 0;max-width:30rem;color:var(--muted);font-size:clamp(.88rem,1.7vh,1rem)}
+html[lang=ar] .show h1{letter-spacing:0;line-height:1.2}
+html[lang=ar] .eyebrow{letter-spacing:.04em}
+
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(4px,1vw,18px);padding:clamp(8px,2vh,24px) 0;direction:ltr}
+.mascot{height:min(100%,420px);width:auto;max-width:42%;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.cardwrap{height:min(88%,380px);aspect-ratio:435/697;perspective:1000px;position:relative}
+.cardwrap::after{content:"";position:absolute;left:10%;right:10%;bottom:-16px;height:20px;background:radial-gradient(closest-side,rgba(201,180,138,.65),transparent);filter:blur(6px)}
+.flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:flip 9s ease-in-out 1s infinite}
+@keyframes flip{0%,38%{transform:rotateY(-12deg) rotateZ(2deg)}50%,88%{transform:rotateY(168deg) rotateZ(-2deg)}100%{transform:rotateY(348deg) rotateZ(2deg)}}
+.face{position:absolute;inset:0;border-radius:7%;background-size:cover;background-position:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 40px rgba(201,180,138,.22)}
+.face.black{background-image:url(../assets/card-black.jpg)}
+.face.white{background-image:url(../assets/card-white.jpg);transform:rotateY(180deg)}
+
+.show-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tut{display:inline-flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:999px;border:1px solid rgba(201,180,138,.45);background:rgba(201,180,138,.08);color:var(--text);
+  font:800 .78rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;transition:background .2s,border-color .2s,transform .2s}
+.tut:hover{background:rgba(201,180,138,.16);border-color:var(--gold);transform:translateY(-1px)}
+.tut .pl{width:34px;height:34px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(201,180,138,.6);animation:ping 2.4s infinite}
+.tut .pl svg{width:12px;height:12px;fill:#16130c;margin-left:2px}
+@keyframes ping{70%{box-shadow:0 0 0 12px rgba(201,180,138,0)}100%{box-shadow:0 0 0 0 rgba(201,180,138,0)}}
+.tut small{display:block;margin-top:4px;font:500 .72rem/1 var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}
+html[lang=ar] .tut{letter-spacing:0}
+.soc{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+.soc a{display:block;width:34px;height:34px;border-radius:10px;overflow:hidden;opacity:.85;transition:opacity .2s,transform .2s}
+.soc a:hover{opacity:1;transform:translateY(-2px)}
+.soc img{width:100%;height:100%}
+
+/* ---------- Form panel (light, like the landing's paper sections) ---------- */
+.panel{position:relative;display:flex;flex-direction:column;background:var(--paper-2);overflow-y:auto;padding:clamp(18px,3vh,30px) clamp(24px,4vw,56px)}
+.panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--dark-muted);font-size:.84rem;font-weight:500}
+.back:hover{color:var(--dark-text)}
+.back svg{width:16px;height:16px}
+html[dir=rtl] .back svg{transform:scaleX(-1)}
+.lang{position:relative}
+.lang-btn{display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--paper-line);background:var(--paper);font:700 .74rem/1 var(--body);letter-spacing:.08em}
+.lang-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lang-btn .chev{width:13px;height:13px;transition:transform .2s}
+.lang.open .chev{transform:rotate(180deg)}
+.lang-menu{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:20;min-width:150px;margin:0;padding:6px;list-style:none;border-radius:14px;border:1px solid var(--paper-line);background:var(--paper);box-shadow:0 18px 40px -12px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(-4px);transition:.18s}
+.lang.open .lang-menu{opacity:1;visibility:visible;transform:none}
+.lang-menu button{width:100%;display:flex;justify-content:space-between;padding:9px 12px;border:0;border-radius:9px;background:none;font-size:.9rem;text-align:start}
+.lang-menu button:hover{background:var(--paper-2)}
+.lang-menu button[aria-selected=true]::after{content:"✓";color:var(--gold-deep)}
+
+.auth{flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(10px,2.4vh,28px) 0}
+.box{position:relative;width:100%;max-width:420px}
+.buddy{position:absolute;inset-inline-end:6px;top:-6px;width:74px;aspect-ratio:420/484;pointer-events:none;transition:transform .3s var(--ease)}
+.buddy img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .2s}
+.buddy .b{opacity:0}
+.buddy.hide .a{opacity:0}.buddy.hide .b{opacity:1}
+.buddy.joy{animation:joy .45s ease 2}
+@keyframes joy{50%{transform:translateY(-10px)}}
+.buddy.sad{animation:sad .5s ease}
+@keyframes sad{25%{transform:translateX(-6px) rotate(-6deg)}75%{transform:translateX(6px) rotate(6deg)}}
+
+.tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:#eceae4;width:min(calc(100% - 84px),300px);position:relative}
+.tabs::before{content:"";position:absolute;top:4px;bottom:4px;inset-inline-start:4px;width:calc(50% - 4px);border-radius:999px;background:var(--paper);box-shadow:0 2px 8px rgba(0,0,0,.08);transition:transform .35s var(--ease)}
+.tabs[data-on=signup]::before{transform:translateX(100%)}
+html[dir=rtl] .tabs[data-on=signup]::before{transform:translateX(-100%)}
+.tabs button{position:relative;border:0;background:none;padding:9px 0;border-radius:999px;font:700 .8rem/1 var(--body);color:var(--dark-muted);transition:color .2s}
+.tabs button[aria-selected=true]{color:var(--dark-text)}
+
+.box h2{margin:18px 0 4px;font:900 clamp(1.6rem,3.6vh,2.1rem)/1.05 var(--display);letter-spacing:-.025em;text-transform:uppercase}
+.box h2 em{font-style:normal;color:var(--gold-deep)}
+html[lang=ar] .box h2{letter-spacing:0;line-height:1.3}
+.sub{margin:0 0 clamp(14px,2.4vh,22px);color:var(--dark-muted);font-size:.9rem}
+
+.gbtn{width:100%;height:48px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;border:1px solid var(--paper-line);background:var(--paper);font-weight:600;font-size:.92rem;transition:border-color .2s,box-shadow .2s,transform .15s}
+.gbtn:hover{border-color:#cfc9bc;box-shadow:0 6px 18px -10px rgba(0,0,0,.3)}
+.gbtn:active{transform:scale(.98)}
+.gbtn svg{width:18px;height:18px}
+.or{display:flex;align-items:center;gap:12px;margin:clamp(12px,2vh,18px) 0;font:700 .68rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:#9a968c}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--paper-line)}
+html[lang=ar] .or{letter-spacing:0}
+
+.f label{display:block;margin:0 0 6px;font-size:.8rem;font-weight:600;color:#33333a}
+.fld{position:relative;margin-bottom:clamp(10px,1.7vh,14px)}
+.fld>svg{position:absolute;inset-inline-start:14px;top:50%;translate:0 -50%;width:17px;height:17px;fill:none;stroke:#9a968c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:stroke .2s}
+.fld input{width:100%;height:48px;padding-inline:44px 44px;border-radius:14px;border:1px solid var(--paper-line);background:var(--paper);font-size:.95rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.fld input::placeholder{color:#b3aea3}
+.fld input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,180,138,.22)}
+.fld:focus-within>svg{stroke:var(--gold-deep)}
+.fld input[aria-invalid=true]{border-color:#d0675a;box-shadow:0 0 0 4px rgba(208,103,90,.14)}
+.eye{position:absolute;inset-inline-end:6px;top:50%;translate:0 -50%;width:36px;height:36px;border:0;border-radius:10px;background:none;display:grid;place-items:center;color:#9a968c}
+.eye:hover{color:var(--dark-text);background:var(--paper-2)}
+.eye svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.eye .slash{display:none}.eye[aria-pressed=false] .slash{display:inline}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 clamp(14px,2.2vh,20px);font-size:.82rem;color:var(--dark-muted)}
+.f .chk{display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;font-size:.82rem;font-weight:500;color:var(--dark-muted)}
+.chk input{appearance:none;width:17px;height:17px;margin:0;border-radius:5px;border:1.5px solid #c9c3b6;background:var(--paper);display:grid;place-content:center;flex:none;cursor:pointer}
+.chk input:checked{background:var(--dark-text);border-color:var(--dark-text)}
+.chk input:checked::after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;rotate:-45deg;translate:0 -1px}
+.link{color:var(--gold-deep);font-weight:600;text-decoration:none;background:none;border:0;padding:0}
+.link:hover{text-decoration:underline}
+
+/* landing .btn, dark variant */
+.cta{position:relative;width:100%;height:52px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;background:var(--ink);color:#fff;
+  font:800 .86rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);transition:transform .2s,box-shadow .2s,background .2s}
+.cta:hover{transform:translateY(-1px);box-shadow:0 18px 34px -14px rgba(0,0,0,.7)}
+.cta:active{transform:scale(.98)}
+.cta svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.cta:hover svg{transform:translateX(3px)}
+html[dir=rtl] .cta svg{transform:scaleX(-1)}
+html[lang=ar] .cta{letter-spacing:0}
+.busy{pointer-events:none}
+.busy .lbl,.busy>svg{opacity:0}
+.busy::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:var(--gold);animation:spin .7s linear infinite}
+.gbtn.busy::after{border-color:rgba(0,0,0,.12);border-top-color:var(--gold-deep)}
+.gbtn{position:relative}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stat{min-height:1.3em;margin:10px 0 0;text-align:center;font-size:.82rem;font-weight:500;color:var(--gold-deep)}
+.stat.err{color:#b8483b}
+.swap{margin:clamp(8px,1.6vh,14px) 0 0;text-align:center;font-size:.86rem;color:var(--dark-muted)}
+
+.forms{position:relative}
+.f[hidden]{display:none}
+.f.in{animation:fin .45s var(--ease)}
+@keyframes fin{from{opacity:0;transform:translateY(8px);filter:blur(4px)}}
+.legal{text-align:center;font-size:.74rem;color:#9a968c;margin:0}
+.legal a{color:inherit}
+
+/* ---------- Tutorial dialog ---------- */
+dialog{padding:0;border:0;background:none;width:min(920px,92vw);max-height:90vh;overflow:visible}
+dialog::backdrop{background:rgba(6,5,4,.82);backdrop-filter:blur(6px)}
+dialog[open]{animation:pop .35s var(--ease)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.vframe{position:relative;border-radius:18px;padding:2px;background:linear-gradient(135deg,var(--gold-2),rgba(201,180,138,.15) 40%,var(--gold-deep));box-shadow:0 40px 80px -20px rgba(0,0,0,.8),0 0 60px rgba(201,180,138,.25)}
+.vframe video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#000}
+.vx{position:absolute;top:-14px;inset-inline-end:-14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(201,180,138,.6);background:var(--ink);color:var(--gold-2);display:grid;place-items:center;font-size:18px}
+.vcap{margin:14px 0 0;text-align:center;color:var(--muted);font-size:.85rem}
+
+/* ---------- Short desktop screens ---------- */
+@media (min-width:901px) and (max-height:760px){
+  .show-sub{display:none}
+  .buddy{width:62px}
+}
+@media (min-width:901px) and (max-height:640px){
+  .or{margin:10px 0}.sub{margin-bottom:12px}.box h2{margin-top:12px}
+}
+
+/* ---------- Tablet & mobile: form first, compact brand header ---------- */
+@media (max-width:900px){
+  .shell{display:flex;flex-direction:column;height:auto;min-height:100dvh}
+  .show{flex:none;padding:14px 18px 0;background:radial-gradient(80% 90% at 80% 100%,rgba(201,180,138,.2),transparent 70%),var(--ink)}
+  .show-top{display:flex;align-items:center;justify-content:space-between}
+  .brand img{height:30px}
+  .show-copy{margin-top:14px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px}
+  .show h1{font-size:clamp(1.35rem,6.4vw,2rem);margin-top:8px}
+  .eyebrow{font-size:.62rem}
+  .show-sub,.soc,.mascot{display:none}
+  .stage{display:none}
+  .mini{display:block!important;width:clamp(62px,18vw,92px);aspect-ratio:435/697;perspective:800px;margin-bottom:-26px;position:relative;z-index:2}
+  .show-foot{padding:12px 0 38px}
+  .tut{padding:5px 14px 5px 5px;font-size:.7rem}
+  .tut .pl{width:28px;height:28px}
+  .tut small{display:none}
+  .panel{overflow:visible;flex:1;border-radius:24px 24px 0 0;margin-top:-24px;padding:22px 18px 18px;z-index:1}
+  .panel-top .lang{display:none}
+  .show .lang{display:block}
+  .auth{align-items:flex-start;padding:14px 0 10px}
+  .buddy{width:58px;top:-4px}
+}
+@media (min-width:901px){.show .lang,.mini{display:none}}
+@media (min-width:601px) and (max-width:900px){.auth{align-items:center;padding:24px 0}}
+@media (max-width:600px){
+  .eyebrow,.panel-top{display:none}
+  .show-copy{margin-top:10px}
+  .show-foot{padding:10px 0 34px}
+  .panel{padding:16px 18px 14px}
+  .auth{padding:4px 0 8px}
+  .box h2{margin-top:14px}
+  .legal{margin-top:4px}
+}
+@media (max-width:600px) and (max-height:760px){
+  .sub{display:none}.box h2{margin-bottom:12px}
+  .fld input,.gbtn{height:46px}.cta{height:50px}
+  .or{margin:10px 0}.stat{margin-top:6px}
+}
+@media (max-width:380px){.row2{grid-template-columns:1fr}}
+.show .lang-btn{border-color:rgba(201,180,138,.4);background:rgba(255,255,255,.04);color:var(--text)}
+.show .lang-menu{background:var(--ink-2);border-color:var(--line);color:var(--text)}
+.show .lang-menu button:hover{background:var(--ink-3)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- Showcase -->
+  <section class="show" aria-label="VoxCard">
+    <div class="show-top">
+      <a class="brand" href="https://voxcard.voxlumedia.com/" aria-label="VoxCard by Voxlumedia"><img src="../assets/voxcard-logo.webp" alt="VoxCard by Voxlumedia" width="620" height="172"></a>
+      <div class="lang" data-lang-box></div>
+    </div>
+    <div class="show-copy">
+      <div>
+        <span class="eyebrow" data-i="eyebrow">VoxCard — The forever business card</span>
+        <h1><span data-i="h1a">Your digital card,</span> <em data-i="h1b">done in minutes.</em></h1>
+        <p class="show-sub" data-i="showsub">Sign in to edit your profile, links and contact details. Every tap on your VoxCard shows the latest version.</p>
+      </div>
+      <div class="mini" hidden aria-hidden="true"><div class="flip"><div class="face black"></div><div class="face white"></div></div></div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <img class="mascot" src="../assets/mascot.webp" alt="" width="423" height="560">
+      <div class="cardwrap"><div class="flip"><div class="face black"></div><div class="face white"></div></div></div>
+    </div>
+    <div class="show-foot">
+      <button class="tut" type="button" id="tutBtn" aria-haspopup="dialog">
+        <span class="pl"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+        <span><span data-i="tut">Watch how it works</span><small data-i="tutlen">2-minute setup tutorial</small></span>
+      </button>
+      <ul class="soc" aria-label="Voxlumedia social media">
+        <li><a href="https://www.facebook.com/voxlumedia" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="../assets/s-facebook.webp" alt="" width="34" height="34"></a></li>
+        <li><a href="https://www.instagram.com/voxlumedia/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="../assets/s-instagram.webp" alt="" width="34" height="34"></a></li>
+        <li><a href="https://www.linkedin.com/company/voxlumedia" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="../assets/s-linkedin.webp" alt="" width="34" height="34"></a></li>
+        <li><a href="https://www.behance.net/voxlumedia" target="_blank" rel="noopener noreferrer" aria-label="Behance"><img src="../assets/s-behance.webp" alt="" width="34" height="34"></a></li>
+        <li><a href="https://www.tiktok.com/@voxlumedia" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="../assets/s-tiktok.webp" alt="" width="34" height="34"></a></li>
+        <li><a href="https://www.youtube.com/@Voxlumedia" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="../assets/s-youtube.webp" alt="" width="34" height="34"></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <main class="panel">
+    <div class="panel-top">
+      <a class="back" href="https://voxcard.voxlumedia.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span data-i="back">Back to VoxCard</span></a>
+      <div class="lang" data-lang-box></div>
+    </div>
+
+    <div class="auth">
+      <div class="box">
+        <div class="buddy" id="buddy" aria-hidden="true"><img class="a" src="../assets/buddy.webp" alt=""><img class="b" src="../assets/buddy-hide.webp" alt=""></div>
+
+        <div class="tabs" role="tablist" data-on="login" id="tabs">
+          <button type="button" role="tab" aria-selected="true" aria-controls="f-login" data-tab="login" data-i="tab_in">Sign in</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="f-signup" data-tab="signup" data-i="tab_up">Create account</button>
+        </div>
+
+        <div class="forms">
+          <!-- Sign in -->
+          <form class="f" id="f-login" role="tabpanel" novalidate>
+            <h2><span data-i="wel1">Welcome</span> <em data-i="wel2">back.</em></h2>
+            <p class="sub" data-i="sub1">Sign in to manage your VoxCard profile.</p>
+            <button class="gbtn" type="button" data-google><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span class="lbl" data-i="google">Continue with Google</span></button>
+            <div class="or" data-i="or">or with email</div>
+            <label for="le" data-i="email">Email</label>
+            <div class="fld"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="le" type="email" autocomplete="username" inputmode="email" data-ph="ph_email" placeholder="name@company.com" required></div>
+            <label for="lp" data-i="pass">Password</label>
+            <div class="fld"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="lp" type="password" autocomplete="current-password" placeholder="••••••••" required data-pw><button class="eye" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></div>
+            <div class="meta">
+              <label class="chk"><input type="checkbox" checked><span data-i="remember">Remember me</span></label>
+              <a class="link" href="#" data-forgot data-i="forgot">Forgot password?</a>
+            </div>
+            <button class="cta" type="submit"><span class="lbl" data-i="signin">Sign in</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <p class="stat" role="status" aria-live="polite"></p>
+          </form>
+
+          <!-- Sign up -->
+          <form class="f" id="f-signup" role="tabpanel" novalidate hidden>
+            <h2><span data-i="cre1">Create your</span> <em data-i="cre2">VoxCard.</em></h2>
+            <p class="sub" data-i="sub2">Free to start. Publish your profile, then pick your card.</p>
+            <button class="gbtn" type="button" data-google><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span class="lbl" data-i="google_up">Sign up with Google</span></button>
+            <div class="or" data-i="or">or with email</div>
+            <label for="sn" data-i="fullname">Full name</label>
+            <div class="fld"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><input id="sn" type="text" autocomplete="name" data-ph="ph_name" placeholder="Your name" required></div>
+            <label for="se" data-i="email">Email</label>
+            <div class="fld"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="se" type="email" autocomplete="email" inputmode="email" data-ph="ph_email" placeholder="name@company.com" required></div>
+            <label for="sp" data-i="pass_new">Password</label>
+            <div class="fld"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="sp" type="password" autocomplete="new-password" data-ph="ph_pw" placeholder="At least 8 characters" minlength="8" required data-pw><button class="eye" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></div>
+            <div class="meta"><label class="chk"><input type="checkbox" id="agree"><span><span data-i="agree">I agree to the</span> <a class="link" href="https://voxlumedia.com/voxlumedia-terms-conditions/" target="_blank" rel="noopener" data-i="terms">Terms &amp; Privacy</a></span></label></div>
+            <button class="cta" type="submit"><span class="lbl" data-i="create">Create account</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <p class="stat" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <p class="legal">© 2026 Voxlumedia, LLC · <a href="https://voxlumedia.com/voxlumedia-privacy-policy/" target="_blank" rel="noopener" data-i="privacy">Privacy</a> · <a href="mailto:sales@voxlumedia.com" data-i="help">Help</a></p>
+  </main>
+</div>
+
+<dialog id="tutDlg" aria-label="VoxCard tutorial">
+  <div class="vframe">
+    <button class="vx" type="button" id="tutX" aria-label="Close">✕</button>
+    <video id="tutVid" controls playsinline preload="none" poster=""><source src="../assets/tutorial.mp4" type="video/mp4"></video>
+  </div>
+  <p class="vcap" data-i="vcap">Create your profile, add your links and publish. It takes about two minutes.</p>
+</dialog>
+
+<template id="langTpl">
+  <button class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>
+    <span class="code">EN</span>
+    <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <ul class="lang-menu" role="listbox" aria-label="Language">
+    <li><button type="button" role="option" data-lang="en" aria-selected="true">English</button></li>
+    <li><button type="button" role="option" data-lang="ar" aria-selected="false" lang="ar" dir="rtl">العربية</button></li>
+  </ul>
+</template>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var root=document.documentElement;
+  /* Preview only: where a successful sign-in goes. In the real app this is /dashboard after the auth call succeeds. */
+  var DASHBOARD='../dashboard/';
+
+  /* ---------- i18n ---------- */
+  var AR={eyebrow:'VoxCard — بطاقة الأعمال الدائمة',h1a:'بطاقتك الرقمية،',h1b:'جاهزة في دقائق.',showsub:'سجّل الدخول لتعديل ملفك وروابطك وبيانات التواصل. كل لمسة على VoxCard تعرض أحدث نسخة.',
+    tut:'شاهد طريقة العمل',tutlen:'شرح الإعداد في دقيقتين',back:'العودة إلى VoxCard',tab_in:'تسجيل الدخول',tab_up:'إنشاء حساب',
+    wel1:'مرحبًا',wel2:'بعودتك.',sub1:'سجّل الدخول لإدارة ملف VoxCard الخاص بك.',google:'المتابعة باستخدام Google',google_up:'التسجيل باستخدام Google',or:'أو بالبريد الإلكتروني',
+    email:'البريد الإلكتروني',pass:'كلمة المرور',pass_new:'كلمة المرور',remember:'تذكرني',forgot:'نسيت كلمة المرور؟',signin:'تسجيل الدخول',
+    cre1:'أنشئ',cre2:'VoxCard الخاصة بك.',sub2:'البدء مجاني. انشر ملفك ثم اختر بطاقتك.',fullname:'الاسم الكامل',agree:'أوافق على',terms:'الشروط والخصوصية',create:'إنشاء حساب',
+    privacy:'الخصوصية',help:'مساعدة',vcap:'أنشئ ملفك وأضف روابطك وانشر. يستغرق الأمر دقيقتين تقريبًا.',
+    ph_email:'name@company.com',ph_name:'اسمك',ph_pw:'8 أحرف على الأقل'};
+  var MSG={en:{empty:'Please fill in this field.',email:'Enter a valid email address.',pw8:'Use at least 8 characters.',agree:'Please accept the Terms to continue.',busy:'Signing you in…',creating:'Creating your account…',ok:'Welcome! Opening your dashboard…',forgot:'Enter your email first, then tap “Forgot password?” again.',sent:'If that email has an account, a reset link is on its way.'},
+           ar:{empty:'يرجى ملء هذا الحقل.',email:'أدخل بريدًا إلكترونيًا صالحًا.',pw8:'استخدم 8 أحرف على الأقل.',agree:'يرجى الموافقة على الشروط للمتابعة.',busy:'جارٍ تسجيل الدخول…',creating:'جارٍ إنشاء حسابك…',ok:'مرحبًا! جارٍ فتح لوحة التحكم…',forgot:'أدخل بريدك أولًا ثم اضغط «نسيت كلمة المرور؟» مرة أخرى.',sent:'إذا كان لهذا البريد حساب، فسيصلك رابط إعادة التعيين.'}};
+  var EN={};
+  $$('[data-i]').forEach(function(n){var k=n.getAttribute('data-i');if(!(k in EN))EN[k]=n.textContent});
+  $$('[data-ph]').forEach(function(n){var k=n.getAttribute('data-ph');if(!(k in EN))EN[k]=n.getAttribute('placeholder')});
+  var lang='en';
+  function t(k){return MSG[lang][k]}
+
+  var tpl=$('#langTpl');
+  $$('[data-lang-box]').forEach(function(box){
+    box.appendChild(tpl.content.cloneNode(true));
+    var btn=$('.lang-btn',box);
+    btn.addEventListener('click',function(e){e.stopPropagation();var o=box.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+    $$('[data-lang]',box).forEach(function(o){o.addEventListener('click',function(){apply(o.getAttribute('data-lang'));box.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus()})});
+  });
+  document.addEventListener('click',function(e){$$('[data-lang-box].open').forEach(function(b){if(!b.contains(e.target))b.classList.remove('open')})});
+  function apply(l){
+    lang=l;var d=l==='ar'?AR:EN;
+    $$('[data-i]').forEach(function(n){var k=n.getAttribute('data-i');if(d[k]!=null)n.textContent=d[k]});
+    $$('[data-ph]').forEach(function(n){n.setAttribute('placeholder',d[n.getAttribute('data-ph')])});
+    root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
+    $$('.lang .code').forEach(function(c){c.textContent=l.toUpperCase()});
+    $$('[data-lang]').forEach(function(o){o.setAttribute('aria-selected',o.getAttribute('data-lang')===l)});
+    try{localStorage.setItem('vox-lang',l)}catch(e){}
+  }
+  try{if(localStorage.getItem('vox-lang')==='ar')apply('ar')}catch(e){}
+
+  /* ---------- Tabs: sign in / create account ---------- */
+  var tabs=$('#tabs'),forms={login:$('#f-login'),signup:$('#f-signup')};
+  function show(which,focus){
+    tabs.setAttribute('data-on',which);
+    $$('[data-tab]').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-tab')===which)});
+    Object.keys(forms).forEach(function(k){var f=forms[k];if(k===which){f.hidden=false;f.classList.remove('in');void f.offsetWidth;f.classList.add('in')}else f.hidden=true});
+    if(focus)$('input',forms[which]).focus({preventScroll:true});
+    history.replaceState(null,'',which==='signup'?'#signup':location.pathname);
+  }
+  $$('[data-tab]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-tab'))})});
+  if(location.hash==='#signup')show('signup');
+
+  /* ---------- Buddy: covers its eyes while a password is typed ---------- */
+  var buddy=$('#buddy');
+  function look(){var a=document.activeElement;buddy.classList.toggle('hide',!!(a&&a.hasAttribute('data-pw')&&a.type==='password'))}
+  document.addEventListener('focusin',look);document.addEventListener('focusout',function(){setTimeout(look,0)});
+  $$('.eye').forEach(function(eye){
+    var inp=eye.previousElementSibling;
+    eye.addEventListener('mousedown',function(e){e.preventDefault()});
+    eye.addEventListener('click',function(){var showPw=inp.type==='password';inp.type=showPw?'text':'password';eye.setAttribute('aria-pressed',showPw);inp.focus();look()});
+  });
+
+  /* ---------- Validation + submit (preview: no data leaves the browser) ---------- */
+  function setErr(form,input,msg){
+    var st=$('.stat',form);st.textContent=msg||'';st.classList.toggle('err',!!msg);
+    $$('input',form).forEach(function(i){i.removeAttribute('aria-invalid')});
+    if(input){input.setAttribute('aria-invalid','true');input.focus();buddy.classList.remove('sad');void buddy.offsetWidth;buddy.classList.add('sad')}
+  }
+  function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+  function go(btn,form,msgKey){
+    btn.classList.add('busy');form.classList.add('busy');setErr(form);$('.stat',form).textContent=t(msgKey);
+    setTimeout(function(){$('.stat',form).textContent=t('ok');buddy.classList.add('joy')},900);
+    setTimeout(function(){location.href=DASHBOARD},1500);
+  }
+  forms.login.addEventListener('submit',function(e){
+    e.preventDefault();var em=$('#le'),pw=$('#lp');
+    if(!em.value.trim())return setErr(this,em,t('empty'));
+    if(!validEmail(em.value.trim()))return setErr(this,em,t('email'));
+    if(!pw.value)return setErr(this,pw,t('empty'));
+    go($('.cta',this),this,'busy');
+  });
+  forms.signup.addEventListener('submit',function(e){
+    e.preventDefault();var n=$('#sn'),em=$('#se'),pw=$('#sp');
+    if(!n.value.trim())return setErr(this,n,t('empty'));
+    if(!validEmail(em.value.trim()))return setErr(this,em,em.value?t('email'):t('empty'));
+    if(pw.value.length<8)return setErr(this,pw,t('pw8'));
+    if(!$('#agree').checked)return setErr(this,$('#agree'),t('agree'));
+    go($('.cta',this),this,'creating');
+  });
+  $$('input',document).forEach(function(i){i.addEventListener('input',function(){if(i.hasAttribute('aria-invalid')){i.removeAttribute('aria-invalid');var s=$('.stat',i.form);if(s){s.textContent='';s.classList.remove('err')}}})});
+  $$('[data-google]').forEach(function(b){b.addEventListener('click',function(){var f=b.closest('form');go(b,f,f.id==='f-signup'?'creating':'busy')})});
+  $('[data-forgot]').addEventListener('click',function(e){
+    e.preventDefault();var em=$('#le'),f=forms.login;
+    if(!validEmail(em.value.trim())){setErr(f,em,t('forgot'));return}
+    setErr(f);$('.stat',f).textContent=t('sent');
+  });
+
+  /* ---------- Tutorial dialog ---------- */
+  var dlg=$('#tutDlg'),vid=$('#tutVid');
+  $('#tutBtn').addEventListener('click',function(){
+    if(typeof dlg.showModal==='function'){dlg.showModal()}else{dlg.setAttribute('open','')}
+    vid.play().catch(function(){});
+  });
+  function closeDlg(){vid.pause();dlg.close?dlg.close():dlg.removeAttribute('open')}
+  $('#tutX').addEventListener('click',closeDlg);
+  dlg.addEventListener('click',function(e){if(e.target===dlg)closeDlg()});
+  dlg.addEventListener('close',function(){vid.pause()});
+})();
+</script>
+</body>
+</html>
